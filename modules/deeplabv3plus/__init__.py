@@ -1,0 +1,1 @@
+from modules.deeplabv3plus.deeplabv3plus_model import DeepLabV3Plus

@@ -1,0 +1,32 @@
+name: seg_framework
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ── Python ──────────────────────────────────────────────────────────────────
+  - python=3.10
+
+  # ── PyTorch (with CUDA 12.1) ─────────────────────────────────────────────
+  # Change cudatoolkit version to match your GPU driver if needed
+  - pytorch>=2.3.0
+  - torchvision>=0.18.0
+  - pytorch-cuda=12.1
+
+  # ── Scientific stack ─────────────────────────────────────────────────────
+  - numpy>=1.23.0
+  - pillow>=9.0.0
+  - scikit-learn>=1.2.0
+  - scipy>=1.9.0
+  - matplotlib>=3.6.0
+
+  # ── Configuration ────────────────────────────────────────────────────────
+  - pyyaml>=6.0
+
+  # ── pip-only packages ────────────────────────────────────────────────────
+  - pip
+  - pip:
+    - timm>=0.9.0        # DropPath, trunc_normal_, to_2tuple — used by SegFormer / SwinUNet
+    - nibabel>=5.0.0     # only for 3D NIfTI volumes (.nii / .nii.gz)

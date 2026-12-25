@@ -1,0 +1,50 @@
+# 3D example: volumes (.nii / .nii.gz / .npy), images_dir and masks_dir hold files with the SAME stem.
+# Axis convention: .npy = [D,H,W] (or [C,D,H,W]); NIfTI [X,Y,Z] -> D=Z, H=X, W=Y.  Masks: integer labels (0/255 also accepted).
+model:
+  name: attention_unet
+  n_channels: 1
+  n_classes: 2
+  base_filters: 16
+dataset:
+  spatial_dims: 3
+  images_dir: data/images        # folder of images (2D) or volumes (3D)  | CLI: --images_dir
+  masks_dir:  data/masks         # same file names as the images             | CLI: --masks_dir
+  # split_csv_dir: splits/split_train_val_test   # fixed splits (folder of per-fold CSVs)  | CLI: --split_csv_dir
+  # split_csv: splits/split_train_val_test/fold1.csv   # one CSV = single fold            | CLI: --split_csv
+  patch_size: [64, 128, 128]      # [D, H, W] training crop AND sliding-window size; keep divisible by 16
+  patches_per_volume: 4           # random patches drawn per volume per epoch
+  fg_oversample: 0.33             # probability that a patch is centred on a foreground voxel
+  clip_percentiles: null          # e.g. [0.5, 99.5] to clip CT/MR outliers before z-score normalisation
+  sw_overlap: 0.5                 # sliding-window overlap at validation / test / inference
+  sw_batch_size: 2                # windows per forward pass at validation / test / inference
+  num_workers: 4
+  augment: true                   # utils/augmentations3d.py: flips, in-plane rot90, intensity, noise
+  val_split: 0.16                 # used only without CSV splits
+  test_split: 0.2
+
+training:
+  fold_mode: kfold
+  n_folds: 5
+  seed: 42
+  eval_mode: train_val_test
+  epochs: 300
+  batch_size: 2                      # patches per step
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  amp: true
+  early_stopping_patience: 50
+  loss: dice_ce
+
+optimizer:
+  name: adam
+  momentum: 0.9
+
+scheduler:
+  name: cosine
+  step_size: 30
+  gamma: 0.1
+  min_lr: 1.0e-6
+
+logging:
+  log_dir: logs/attention_unet_3d
+  log_interval: 10

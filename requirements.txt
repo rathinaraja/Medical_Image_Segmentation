@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Segmentation framework — every package imported by train.py / test.py /
+# infer.py / visualization_generation.py / utils/ / modules/
+#   pip install -r requirements.txt
+# Install PyTorch matching your CUDA first if needed: https://pytorch.org/get-started/locally/
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Core deep learning (torch.amp.GradScaler / autocast need torch >= 2.3)
+torch>=2.3.0
+torchvision>=0.18.0          # ResNet ImageNet weights (DeepLabv3+, Mask2Former), image transforms
+
+# Model zoo helpers: ViT / Swin encoders, DropPath, trunc_normal_
+#   SegFormer, Swin-UNet, TransUNet, SAM2-UNet, SAMba-UNet, Swin-UMamba, MCP-MedSAM
+timm>=0.9.0
+
+# Data / images / config
+numpy>=1.23.0
+Pillow>=9.0.0                # 2D image loading and saving
+PyYAML>=6.0                  # YAML configs
+scikit-learn>=1.2.0          # K-fold splitting when no split CSV is given
+
+# 3D volumes (.nii / .nii.gz). .npy volumes need only numpy.
+nibabel>=5.0.0
+
+# Visualisation (visualization_generation.py)
+matplotlib>=3.6.0
+scipy>=1.9.0                 # mask boundary drawing
+
+# Optional — real SAM2 encoder for SAM2-UNet (the model falls back to a timm ViT-B/16 without it)
+# sam2

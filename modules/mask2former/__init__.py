@@ -1,0 +1,1 @@
+from modules.mask2former.mask2former_model import Mask2Former
